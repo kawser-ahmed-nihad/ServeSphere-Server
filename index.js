@@ -12,6 +12,10 @@ app.use(cors({
   credentials: true
 }));
 
+
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']); // Google Public DNS ব্যবহার করা হচ্ছে
+
 app.use(express.json());
 app.use(cookiParser());
 
@@ -42,8 +46,8 @@ const { ObjectId } = require('mongodb');
 
 
 
-
-const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.gyokyfk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.nbanp2q.mongodb.net/?appName=Cluster0
+`;
 
 
 const client = new MongoClient(uri, {
@@ -60,8 +64,8 @@ async function run() {
     const joinedCollenction = client.db('ServeSphere').collection('joinedEvents');
     await client.connect();
 
-    // await client.db("admin").command({ ping: 1 });
-    // console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    await client.db("admin").command({ ping: 1 });
+    console.log("Pinged your deployment. You successfully connected to MongoDB!");
 
     // jwt
     app.post('/jwt', async (req, res) => {
